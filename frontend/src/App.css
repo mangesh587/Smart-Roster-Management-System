@@ -1,0 +1,310 @@
+
+
+/* Employee brand / process assignments */
+.assignment-editor {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+.assignment-editor-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.assignment-editor-heading strong { font-size: 14px; }
+.assignment-editor-heading span,
+.muted-text { color: var(--muted, #8b95a7); font-size: 12px; }
+.assignment-brand-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.assignment-brand {
+  border: 1px solid var(--border, rgba(148,163,184,.2));
+  border-radius: 10px;
+  padding: 12px;
+  min-width: 0;
+}
+.assignment-brand-name { font-weight: 700; font-size: 13px; margin-bottom: 9px; }
+.assignment-process-grid { display: grid; gap: 8px; }
+.assignment-process-option {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  cursor: pointer;
+}
+.assignment-process-option input { width: 15px; height: 15px; margin: 0; accent-color: #8b5cf6; }
+.employee-assignment-list { display: grid; gap: 6px; min-width: 150px; }
+.employee-assignment-item { display: flex; flex-direction: column; gap: 2px; }
+.employee-assignment-item strong { font-size: 12px; }
+.employee-assignment-item small { color: var(--muted, #8b95a7); font-size: 11px; line-height: 1.4; }
+@media (max-width: 640px) {
+  .assignment-brand-list { grid-template-columns: 1fr; }
+}
+
+
+/* =====================================
+   GLOBAL READABILITY IMPROVEMENT
+   ===================================== */
+
+html {
+  font-size: 17px !important;
+}
+
+body,
+#root {
+  font-size: 17px !important;
+  line-height: 1.65 !important;
+}
+
+/* Main headings */
+h1, .page-title, .dashboard-title {
+  font-size: 32px !important;
+  line-height: 1.3 !important;
+}
+
+h2, .section-title {
+  font-size: 25px !important;
+}
+
+h3 {
+  font-size: 21px !important;
+}
+
+h4 {
+  font-size: 19px !important;
+}
+
+/* Sidebar and navigation */
+.sidebar,
+.sidebar *,
+.nav-item,
+.nav-link,
+nav a {
+  font-size: 16px !important;
+}
+
+/* Top bar */
+.topbar,
+.topbar *,
+.header,
+.header * {
+  font-size: 16px !important;
+}
+
+/* Dashboard cards and statistics */
+.card,
+.card *,
+.stat-card,
+.stat-card *,
+.dashboard-card,
+.dashboard-card * {
+  font-size: 16px !important;
+}
+
+.stat-value,
+.stat-number {
+  font-size: 30px !important;
+  font-weight: 700 !important;
+}
+
+.stat-label {
+  font-size: 15px !important;
+}
+
+/* Tables */
+table {
+  font-size: 16px !important;
+}
+
+th {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  padding: 14px 12px !important;
+}
+
+td {
+  font-size: 15px !important;
+  padding: 13px 12px !important;
+}
+
+/* Forms and input fields */
+input,
+select,
+textarea {
+  font-size: 16px !important;
+  min-height: 42px;
+}
+
+label {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+}
+
+/* Buttons */
+button,
+.button {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+}
+
+/* Badges and status indicators */
+.badge,
+.status,
+.roster-status,
+.status-badge {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+/* Roster */
+.roster *,
+.roster-table * {
+  font-size: 14px !important;
+}
+
+.roster-status {
+  font-size: 13px !important;
+}
+
+/* Employee assignments */
+.assignment-editor-heading strong {
+  font-size: 17px !important;
+}
+
+.assignment-editor-heading span,
+.muted-text {
+  font-size: 14px !important;
+}
+
+.assignment-brand-name {
+  font-size: 16px !important;
+}
+
+.assignment-process-option {
+  font-size: 15px !important;
+}
+
+.employee-assignment-item strong {
+  font-size: 15px !important;
+}
+
+.employee-assignment-item small {
+  font-size: 13px !important;
+}
+
+/* Modal and popup content */
+.modal,
+.modal *,
+dialog,
+dialog * {
+  font-size: 15px !important;
+}
+
+/* Supporting text */
+small,
+.caption,
+.description,
+.helper-text {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+
+/* Responsive readability */
+@media (max-width: 768px) {
+  html,
+  body,
+  #root {
+    font-size: 15px !important;
+  }
+
+  h1, .page-title {
+    font-size: 25px !important;
+  }
+
+  h2 {
+    font-size: 21px !important;
+  }
+
+  table th,
+  table td {
+    font-size: 13px !important;
+  }
+}
+
+
+/* ===== ROSTER TEXT READABILITY ===== */
+
+/* Employee names and pod names */
+table td,
+table td strong,
+table td span {
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+}
+
+/* Date numbers and weekday names */
+table th {
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+}
+
+/* Roster status buttons: W, O, L, etc. */
+table td button,
+table td select {
+  font-size: 14px !important;
+  min-width: 36px;
+  min-height: 30px;
+}
+
+/* Roster legend */
+.roster-legend,
+.roster-legend *,
+.legend,
+.legend * {
+  font-size: 13px !important;
+}
+
+/* Small descriptions and subtitles */
+small,
+.caption,
+.muted-text,
+p {
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+
+/* Dropdowns and filters */
+select,
+input {
+  font-size: 15px !important;
+  min-height: 38px;
+}
+
+/* Section labels */
+label {
+  font-size: 15px !important;
+}
+
+/* Coverage validation and conflict details */
+.conflict-list,
+.conflict-list *,
+.coverage,
+.coverage *,
+.validation,
+.validation * {
+  font-size: 14px !important;
+}
+
+/* Slightly increase general interface scale */
+body {
+  zoom: 1.08;
+}
