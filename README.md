@@ -78,64 +78,6 @@ The Smart Roster Management System follows a structured scheduling algorithm to 
 
 ### System Workflow
 
-```mermaid
-flowchart TD
-    A([Start]) --> B[Open Smart Roster Application]
-    B --> C[Load Data from MongoDB]
-    C --> D[Display Dashboard]
-
-    D --> E[Configure Employees]
-    D --> F[Configure Brands and Processes]
-    D --> G[Configure Weekly Offs]
-    D --> H[Manage Leaves and Comp-Off]
-    D --> I[Manage Public Holidays]
-
-    E --> J[Generate Monthly Roster]
-    F --> J
-    G --> J
-    H --> J
-    I --> J
-
-    J --> K[Select Month and Year]
-    K --> L[Read Employee and Operational Data]
-    L --> M[Process Each Date and Brand Process]
-
-    M --> N{Is Process Operating Today?}
-    N -- No --> M
-    N -- Yes --> O{Is Holiday Rule Applicable?}
-
-    O -- Yes --> P[Apply Holiday Restriction]
-    O -- No --> Q[Check Employee Availability]
-    P --> Q
-
-    Q --> R[Exclude Weekly Off and Approved Leave]
-    R --> S[Check Employee Process Eligibility]
-    S --> T[Check Daily Assignment Restriction]
-    T --> U[Allocate Eligible Employees]
-
-    U --> V{Minimum Staffing Met?}
-    V -- Yes --> W[Save Working Assignments]
-    V -- No --> X[Record Coverage Conflict]
-
-    W --> Y{More Dates or Processes?}
-    X --> Y
-
-    Y -- Yes --> M
-    Y -- No --> Z[Save Generated Roster to MongoDB]
-
-    Z --> AA[Display Monthly Roster]
-    AA --> AB{Coverage Conflicts Exist?}
-
-    AB -- Yes --> AC[Review and Resolve Conflicts]
-    AC --> AD[Update Roster]
-    AB -- No --> AE[Review Final Roster]
-    AD --> AE
-
-    AE --> AF([End])
-```
-
-### Step-by-Step Algorithm
-
 **Step 1: Data Collection**
 
 Retrieve the required information:
