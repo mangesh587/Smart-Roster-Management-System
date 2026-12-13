@@ -728,13 +728,13 @@ body {
 }
 
 
+/* ==========================================
+   EMPLOYEE AND BRAND EDIT FORMS
+   DESKTOP + MOBILE RESPONSIVE FIX
+   ========================================== */
 
-/* =========================================
-   EMPLOYEE & BRAND EDIT MODAL FIX
-   ========================================= */
-
-/* Modal background */
-.modal {
+/* Modal backdrop */
+.modal-backdrop {
   position: fixed !important;
   inset: 0 !important;
   z-index: 2000 !important;
@@ -745,11 +745,12 @@ body {
 
   padding: 16px !important;
   overflow-y: auto !important;
+
   box-sizing: border-box !important;
 }
 
-/* Modal content */
-.modal-content {
+/* Main modal window */
+.modal-backdrop .modal {
   width: 100% !important;
   max-width: 720px !important;
 
@@ -759,66 +760,137 @@ body {
   display: flex !important;
   flex-direction: column !important;
 
+  min-height: 0 !important;
   overflow: hidden !important;
+
   box-sizing: border-box !important;
 }
 
-/* Modal header */
-.modal-header {
-  flex-shrink: 0 !important;
+/* Modal heading */
+.modal .modal-head {
+  flex: 0 0 auto !important;
+  padding: 18px 20px !important;
 }
 
-/* Scrollable form area */
-.modal-body {
+/* Actual form inside modal */
+.modal form.form-grid {
   flex: 1 1 auto !important;
   min-height: 0 !important;
 
-  overflow-y: auto !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+  align-content: start !important;
+  gap: 14px !important;
+
   overflow-x: hidden !important;
+  overflow-y: auto !important;
 
-  padding-bottom: 20px !important;
+  padding: 18px 20px 12px !important;
+
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 
-/* Save / Cancel buttons */
-.modal-footer {
-  flex-shrink: 0 !important;
-
-  display: flex !important;
-  flex-wrap: wrap !important;
-  justify-content: flex-end !important;
-  align-items: center !important;
-  gap: 10px !important;
-
-  padding: 14px 18px !important;
-
-  background: var(--card, #111827) !important;
-  border-top: 1px solid var(--border, rgba(148,163,184,.2)) !important;
+/* Assignment editor occupies full width */
+.modal .assignment-editor,
+.modal .form-note,
+.modal form.form-grid > .full {
+  grid-column: 1 / -1 !important;
+  min-width: 0 !important;
 }
 
-/* Keep footer buttons visible */
-.modal-footer button {
-  min-height: 42px !important;
-  flex-shrink: 0 !important;
+/* Save button remains visible while scrolling */
+.modal form.form-grid > button.full {
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 5 !important;
+
+  width: 100% !important;
+  min-height: 48px !important;
+
+  margin-top: 8px !important;
+  padding: 12px 16px !important;
+
+  background: #7c3aed !important;
+  color: #ffffff !important;
+
+  border-radius: 9px !important;
+  box-shadow: 0 -8px 18px rgba(0, 0, 0, 0.18) !important;
 }
 
-/* Mobile modal */
+/* Prevent form elements from overflowing */
+.modal form.form-grid > * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.modal form.form-grid input,
+.modal form.form-grid select,
+.modal form.form-grid textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Mobile layout */
 @media (max-width: 768px) {
-  .modal {
-    align-items: flex-end !important;
-    padding: 8px !important;
+
+  .modal-backdrop {
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 10px !important;
   }
 
-  .modal-content {
+  .modal-backdrop .modal {
     width: 100% !important;
     max-width: 100% !important;
-    max-height: calc(100vh - 16px) !important;
-    max-height: calc(100dvh - 16px) !important;
+
+    max-height: calc(100vh - 20px) !important;
+    max-height: calc(100dvh - 20px) !important;
+
     border-radius: 14px !important;
   }
 
-  .modal-footer {
+  .modal .modal-head {
+    padding: 14px 16px !important;
+  }
+
+  .modal form.form-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+
+    padding: 14px 16px 12px !important;
+  }
+
+  .modal .assignment-editor,
+  .modal .form-note,
+  .modal form.form-grid > .full {
+    grid-column: 1 / -1 !important;
+  }
+
+  .modal form.form-grid > button.full {
+    min-height: 48px !important;
+    margin-top: 6px !important;
+  }
+}
+
+/* Very small mobile screens */
+@media (max-width: 380px) {
+  .modal-backdrop {
+    padding: 6px !important;
+  }
+
+  .modal-backdrop .modal {
+    max-height: calc(100vh - 12px) !important;
+    max-height: calc(100dvh - 12px) !important;
+  }
+
+  .modal .modal-head {
     padding: 12px !important;
-    padding-bottom: max(12px, env(safe-area-inset-bottom)) !important;
+  }
+
+  .modal form.form-grid {
+    padding: 12px !important;
   }
 }
