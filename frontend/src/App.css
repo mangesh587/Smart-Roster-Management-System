@@ -726,3 +726,99 @@ body {
     max-width: 85vw !important;
   }
 }
+
+
+
+/* =========================================
+   EMPLOYEE & BRAND EDIT MODAL FIX
+   ========================================= */
+
+/* Modal background */
+.modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2000 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  padding: 16px !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+}
+
+/* Modal content */
+.modal-content {
+  width: 100% !important;
+  max-width: 720px !important;
+
+  max-height: calc(100vh - 32px) !important;
+  max-height: calc(100dvh - 32px) !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+/* Modal header */
+.modal-header {
+  flex-shrink: 0 !important;
+}
+
+/* Scrollable form area */
+.modal-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+
+  padding-bottom: 20px !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Save / Cancel buttons */
+.modal-footer {
+  flex-shrink: 0 !important;
+
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  gap: 10px !important;
+
+  padding: 14px 18px !important;
+
+  background: var(--card, #111827) !important;
+  border-top: 1px solid var(--border, rgba(148,163,184,.2)) !important;
+}
+
+/* Keep footer buttons visible */
+.modal-footer button {
+  min-height: 42px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Mobile modal */
+@media (max-width: 768px) {
+  .modal {
+    align-items: flex-end !important;
+    padding: 8px !important;
+  }
+
+  .modal-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: calc(100vh - 16px) !important;
+    max-height: calc(100dvh - 16px) !important;
+    border-radius: 14px !important;
+  }
+
+  .modal-footer {
+    padding: 12px !important;
+    padding-bottom: max(12px, env(safe-area-inset-bottom)) !important;
+  }
+}
