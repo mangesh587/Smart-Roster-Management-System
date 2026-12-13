@@ -3,8 +3,8 @@ import { useEffect, useMemo, useState } from "react";
 import "./App.css";
 import {
   Activity, AlertTriangle, ArrowUpRight, Building2, CalendarDays, CheckCircle2,
-  ChevronDown, CircleHelp, Clock3, LayoutDashboard, Plus, RefreshCw,
-  Search, Settings2, ShieldCheck, Users, X
+  ChevronDown, CircleHelp, Clock3, LayoutDashboard, Menu, PanelLeftClose,
+  Plus, RefreshCw, Search, Settings2, ShieldCheck, Users, X
 } from "lucide-react";
 import {
   Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis
@@ -18,7 +18,6 @@ import {
   addBrand,
   updateBrand,
   deleteBrand,
-  getLatestRoster,
   getRosterByMonth,
   generateRoster,
   updateEntry,
@@ -51,6 +50,11 @@ const emptyEmployeeForm = {
 
 function App() {
   const [page, setPage] = useState("Home");
+
+  // Navigation states
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [desktopSidebarCollapsed, setDesktopSidebarCollapsed] = useState(false);
+
   const [employees, setEmployees] = useState([]);
   const [brands, setBrands] = useState([]);
   const [roster, setRoster] = useState(null);
@@ -698,15 +702,29 @@ async function onResolveCoverageIssue(payload) {
     );
 
   return (
-    <div className="app-shell">
-      <aside className="sidebar">
+  <div
+    className={`app-shell ${
+      desktopSidebarCollapsed ? "sidebar-collapsed" : ""
+    } ${mobileMenuOpen ? "mobile-menu-open" : ""}`}
+  >
+    <aside className={`sidebar ${mobileMenuOpen ? "mobile-open" : ""}`}>
         <div className="brand-lockup">
-          <div className="brand-mark">S</div>
-          <div>
-            <strong>SMART ROSTER</strong>
-            <span>MANAGEMENT SYSTEM</span>
-          </div>
-        </div>
+  <div className="brand-mark">S</div>
+
+  <div className="brand-text">
+    <strong>SMART ROSTER</strong>
+    <span>MANAGEMENT SYSTEM</span>
+  </div>
+
+  <button
+    type="button"
+    className="mobile-sidebar-close"
+    onClick={() => setMobileMenuOpen(false)}
+    aria-label="Close navigation"
+  >
+    <X size={22} />
+  </button>
+</div>
 
         <div className="workspace-label">WORKSPACE</div>
 
@@ -715,7 +733,10 @@ async function onResolveCoverageIssue(payload) {
             <button
               key={label}
               className={`nav-link ${page === label ? "active" : ""}`}
-              onClick={() => setPage(label)}
+              onClick={() => {
+                  setPage(label);
+                  setMobileMenuOpen(false);
+                }}
             >
               <Icon size={18} />
               <span>{label}</span>
@@ -735,10 +756,38 @@ async function onResolveCoverageIssue(payload) {
             <ChevronDown size={15} />
           </div>
         </div>
-      </aside>
+    </aside>
 
-      <main className="main-area">
+{mobileMenuOpen && (
+  <button
+    type="button"
+    className="sidebar-backdrop"
+    onClick={() => setMobileMenuOpen(false)}
+    aria-label="Close navigation"
+  />
+)}
+
+<main className="main-area">
+
         <header className="topbar">
+          <button
+  type="button"
+  className="mobile-menu-button"
+  onClick={() => setMobileMenuOpen(true)}
+  aria-label="Open navigation"
+>
+  <Menu size={22} />
+</button>
+
+<button
+  type="button"
+  className="desktop-menu-button"
+  onClick={() => setDesktopSidebarCollapsed(prev => !prev)}
+  aria-label="Toggle desktop sidebar"
+>
+  <Menu size={20} />
+</button>
+
           <div className="breadcrumb">
             Workspace <span>/</span> <strong>{page}</strong>
           </div>
